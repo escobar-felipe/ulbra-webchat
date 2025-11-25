@@ -15,7 +15,6 @@ interface ChatProps {
   popChat: [any, boolean]; // Boolean should be lowercase
 }
 
-const isProd = process.env.NODE_ENV === "production" ? "apiprod" : "apidev";
 
 const Chat = (props: ChatProps) => {
   const [messages, setMessages] = useState<MessageType[]>([]);
@@ -48,7 +47,7 @@ const Chat = (props: ChatProps) => {
     };
 
     fetch(
-      `https://${isProd}.gptmax.ai/embedding/async/conversation`,
+      `https://pacapidev.vivendocfit.com/async/conversation`,
       requestOptions
     )
       .then(async (response) => {
